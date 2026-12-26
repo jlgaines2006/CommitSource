@@ -1,0 +1,28 @@
+name: Request a feature
+description: Suggest a new feature or an improvement to CommitSource.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your idea! **This request will be public.** Use made-up examples and remove private information from screenshots.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task in your own words. You can skip technical terms.
+      placeholder: I often switch between several projects and want to find the right one faster.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would you like CommitSource to help?
+      description: Tell us what you would like to see or how the change would help you.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or screenshot
+      description: If you like, show how you do this today and where you get stuck.
