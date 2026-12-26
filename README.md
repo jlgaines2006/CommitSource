@@ -19,6 +19,21 @@ CommitSource helps you see how a project has changed, choose which edits to save
 
 [Watch or save the captioned MP4](https://github.com/jlgaines2006/CommitSource/raw/refs/heads/main/media/first-commit.mp4) · [Read the illustrated steps](#your-first-commit)
 
+## Why CommitSource?
+
+**CommitSource** is a lightweight, native visual Git client for Windows built directly on top of the Git for Windows CLI you already trust. It is designed to stay out of your way: opening quickly, switching between repositories and branches smoothly, and leaving behind the heavy browser runtimes, account lock-ins, and cluttered menus that often slow down desktop Git tools.
+
+Whether you are making your first commit or balancing work and personal codebases every day, CommitSource brings the essentials together in one calm, responsive workspace:
+
+- **Lightweight & genuinely fast.** Built as a native Windows desktop app with minimal overhead, so history browsing, diffs, and branch switches feel immediate, even with several projects open at once.
+- **Native Git, zero surprises.** Runs your installed Git directly rather than a custom reimplementation. Your existing `.git/config`, hooks, and credential helpers keep working the way you expect, and a live **Commands** console lets you inspect what ran whenever you want full transparency.
+- **Built for real multi-project days.** Assign separate **Git profiles** per repository so work and side projects stay neatly separated automatically. Open multiple repositories in **tabs**, let **Fetch**, **Pull**, and **Push** finish in the background while you keep working, and pick up right where you left off with automatic session restore and **Bookmarks**.
+- **Complete visual workflow in one place.** Explore commits in the **Visual Graph**, compare changes side by side, manage **Branches**, **Stashes**, and **Worktrees**, and resolve conflicts with checkboxes in the interactive **3-way Merge Conflict Editor**, all without jumping between tools or memorizing flags.
+- **Optional AI, strictly on your terms.** Draft commit messages with **BYOK** (your own OpenAI, Claude, or Gemini key stored in Windows Credential Manager) or run completely locally with **Ollama**. You always see the exact sanitized staged diff before anything is sent, and you can skip AI entirely whenever you prefer.
+- **Portable & yours to keep.** Move your profiles, repository pairings, bookmarks, theme, and non-secret AI settings to a new PC with a single **Workspace** `.json` file, with no passwords, tokens, or API keys ever exported.
+
+Simple enough to learn in five minutes and capable enough to grow with your projects, CommitSource is made to be the one Git app you actually enjoy keeping open all day.
+
 ## Getting started
 
 Install CommitSource and get updates through [Microsoft Store](https://apps.microsoft.com/detail/9NCS2W06XWRT). You’ll also need **Git for Windows** and the **.NET 10 Desktop Runtime (x64)**. If CommitSource asks you to set up Git, follow the prompts. For your Git profile, enter the name and email you want recorded on your commits.
@@ -95,18 +110,18 @@ If you use one email for your job and a different email for personal projects, y
 ### Step 1: Create your profiles
 
 1. Open the profile menu in the top-right corner of CommitSource (or click **Profile** in the bottom status bar) and choose **Manage Profiles…**.
-2. Click **Add Profile** and create your first profile—for example, **Work** with your work name and email.
-3. Click **Add Profile** again and create a second profile—for example, **Personal** with your personal name and email.
+2. Click **Add Profile** and create your first profile (for example, **Work** with your work name and email).
+3. Click **Add Profile** again and create a second profile (for example, **Personal** with your personal name and email).
 
 ### Step 2: Assign a profile to each repository
 
 1. Choose **Tools → Repository Profiles…**.
-2. For each repository, pick the profile you want under **Assigned Profile**—for example, assign **Work** to `Storefront` and **Personal** to `PhotoLab`.
+2. For each repository, pick the profile you want under **Assigned Profile** (for example, assign **Work** to `Storefront` and **Personal** to `PhotoLab`).
 3. Click **Save**.
 
 ![Repository Profiles window assigning the Work profile to Storefront, DesignSystem, and Sandbox, and the Personal profile to PhotoLab](media/repository-profiles.png)
 
-> **Tip:** You can also switch profiles directly from the top-right selector while a repository tab is open—CommitSource automatically remembers that choice for that project.
+> **Tip:** You can also switch profiles directly from the top-right selector while a repository tab is open. CommitSource automatically remembers that choice for that project.
 
 ### Step 3: Commit with confidence
 
@@ -129,7 +144,7 @@ Whenever you switch between repository tabs and click **Commit**, CommitSource a
 
 ## Draft a commit message with AI (optional)
 
-AI in CommitSource is completely optional—you can always write commit messages yourself. When you want a quick starting draft, you can connect your own API key (**BYOK**) or a local model via **Ollama**.
+AI in CommitSource is completely optional, and you can always write commit messages yourself. When you want a quick starting draft, you can connect your own API key (**BYOK**) or a local model via **Ollama**.
 
 ### Step 1: Add an AI connection
 
@@ -137,8 +152,8 @@ AI in CommitSource is completely optional—you can always write commit messages
 2. Click **Add connection**.
 3. Give it a friendly name (for example, `Local Assistant` or `OpenAI Key`).
 4. Choose your provider:
-   - **OpenAI**, **Anthropic Claude**, or **Google Gemini** — paste your own developer API key (**BYOK**). Your key is stored securely in **Windows Credential Manager**, never in plain text.
-   - **Ollama (Local AI on your PC)** — runs completely on your computer with no API key needed.
+   - **OpenAI**, **Anthropic Claude**, or **Google Gemini**: paste your own developer API key (**BYOK**). Your key is stored securely in **Windows Credential Manager**, never in plain text.
+   - **Ollama (Local AI on your PC)**: runs completely on your computer with no API key needed.
 5. Pick a model, click **Test Connection** to verify it works without sending any code, then click **Save connection**.
 
 ![Edit AI Provider dialog configured with local Ollama and the llama3.2 model](media/ai-setup.png)
@@ -171,7 +186,7 @@ Working across several projects at once is easy with repository tabs and bookmar
 
 Click the **`+`** button in the top tab bar (or choose **File → Open Repository…**) to open another project. Each repository gets its own tab so you can jump between them in one click.
 
-- **Background syncing:** When you **Fetch**, **Pull**, or **Push**, the sync runs in the background for that tab—you can switch to another project and keep working right away.
+- **Background syncing:** When you **Fetch**, **Pull**, or **Push**, the sync runs in the background for that tab, so you can switch to another project and keep working right away.
 - **Automatic restore:** When you close and reopen CommitSource, your open tabs come back in the exact same order.
 - **Focus mode:** Double-click any workspace tab (**Visual Graph**, **Code Changes**, **Stashes**, **Branches**, **Worktrees**, or **Bookmarks**) to hide both side panels and give yourself more room. Double-click it again to bring them back.
 
@@ -199,7 +214,7 @@ Got a new laptop or setting up a second Windows PC? You can carry your CommitSou
 2. Pick where to save the `.json` file and click **Save Workspace**.
 3. On your new PC, choose **File → Open Workspace…** (`Ctrl+Shift+O`) and select that file.
 
-CommitSource restores your **Git profiles**, **repository-to-profile pairings**, **bookmarks**, **frequently opened repositories**, **theme**, and **non-secret AI connection settings**. Passwords, access tokens, API keys, and local `git.exe` paths are **never** exported—you’ll simply re-enter any API key locally on the new PC.
+CommitSource restores your **Git profiles**, **repository-to-profile pairings**, **bookmarks**, **frequently opened repositories**, **theme**, and **non-secret AI connection settings**. Passwords, access tokens, API keys, and local `git.exe` paths are **never** exported. You’ll simply re-enter any API key locally on the new PC.
 
 ## Get help or suggest a feature
 
