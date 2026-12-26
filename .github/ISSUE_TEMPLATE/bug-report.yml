@@ -1,0 +1,53 @@
+name: Report a bug
+description: Tell us what went wrong so we can help you.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. **This report will be public.** Remove personal information, private code, repository URLs, and credentials from any text or screenshots. Keep security vulnerabilities out of public reports.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Start with the screen you were on and list what you clicked.
+      placeholder: |
+        1. I opened my repository.
+        2. I created a new branch.
+        3. I clicked Push.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include any error message after removing sensitive details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: CommitSource version
+      description: Look under Help → About CommitSource. Leave blank if the app cannot open.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: You can find this in Settings → System → About.
+      placeholder: Windows 11
+  - type: input
+    id: git
+    attributes:
+      label: Git version
+      description: Look at the bottom of the CommitSource window if available.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or extra details
+      description: You can paste a screenshot here after covering sensitive information.
