@@ -65,11 +65,141 @@ If you want to share the commit, click **Push**. If CommitSource asks where to s
 
 ## What you can do
 
-- **Explore your project’s history.** Follow the Visual Graph to see when branches split and merged. Select a commit to see which files changed.
-- **Review your work.** Compare files side by side and choose which changes to include in your next commit.
-- **Work on branches.** Create a branch to try an idea, switch between branches, and resolve conflicting edits in the three-way merge editor.
-- **Sync with your team.** Fetch updates, pull changes, and push your commits.
-- **Draft a commit message.** Optionally use AI to suggest a message, then review and edit it before committing.
+### Work on personal and work projects at the same time
+
+- **Multiple Git Profiles, assigned per repository.** Create separate profiles for work, freelance, or side projects, and assign each repository its own profile. CommitSource automatically switches your commit author name and email as you move between repository tabs. *(See the [step-by-step guide](#use-separate-profiles-for-work-and-side-projects) below.)*
+- **Multi-repository tabs & session restoration.** Open multiple projects side by side in tabs. Reopening CommitSource restores your exact tab order and active tab, and background **Fetch**, **Pull**, and **Push** let you keep working in other tabs while a sync finishes.
+- **Bookmarks & Frequently Opened.** Star any project with one click (`★` / `☆`) and reopen it anytime from the **Bookmarks** tab. *(See the [step-by-step guide](#organize-projects-with-tabs-and-bookmarks) below.)*
+- **Portable Workspaces.** Export your profiles, repository pairings, bookmarks, frequently opened repositories, and non-secret AI settings to a single `.json` file with **File → Save Workspace…** and restore them on another PC with **File → Open Workspace…**.
+
+### Optional AI commit assistant (BYOK & local models)
+
+- **Bring Your Own Key (BYOK) or run locally.** Use your own developer API key for **OpenAI**, **Anthropic Claude**, or **Google Gemini** (stored safely in **Windows Credential Manager**), or connect to **Ollama** locally on your PC with no cloud account. *(CommitSource also supports native Codex CLI connections and manual copy/paste handoff for Antigravity and Claude subscriptions.)*
+- **You stay in control.** AI only sees **staged changes**, skips sensitive files, redacts detected secrets with `[REDACTED]`, and shows you an exact preview before sending. *(See the [step-by-step guide](#draft-a-commit-message-with-ai-optional) below.)*
+
+### Visual Git workflow, built for clarity
+
+- **Visual Graph & history explorer.** See when branches split and merged, check ahead/behind (`↑` / `↓`) counts at a glance, and click any commit to inspect the files it changed. Switching to a tracked branch runs a quick non-blocking check so you know whether you’re up to date with the remote.
+- **Side-by-side Code Changes.** Compare unstaged and staged edits in a clean editor-style diff view with **Previous Change** / **Next Change** navigation and choose exactly which files go into your next commit.
+- **Branches, Stashes & Worktrees.** Create, rename, switch, merge, and delete branches (including batch deletion in the **Branches** tab). Save unfinished work with **Stashes**, and use **Worktrees** to work on multiple branches simultaneously in separate folders.
+- **Interactive 3-way Merge Conflict Editor.** Resolve conflicting edits visually with block and per-line checkboxes, a live result preview, and an optional collapsible **Base** pane.
+- **Light & Dark themes, Focus Mode & Live Commands.** Switch between Light and Dark themes, double-click any top workspace tab (**Visual Graph**, **Code Changes**, **Stashes**, **Branches**, **Worktrees**, or **Bookmarks**) to hide the side panels for a wider view, and inspect live Git and AI activity in the **Commands** console (with **Save As** export).
+- **Safe remote syncing.** Fetch, pull, and push with clear confirmation dialogs and a guided **Configure Upstream Branch** preview when pushing a new branch.
+
+---
+
+## Use separate profiles for work and side projects
+
+If you use one email for your job and a different email for personal projects, you never have to worry about committing with the wrong name again.
+
+### Step 1: Create your profiles
+
+1. Open the profile menu in the top-right corner of CommitSource (or click **Profile** in the bottom status bar) and choose **Manage Profiles…**.
+2. Click **Add Profile** and create your first profile—for example, **Work** with your work name and email.
+3. Click **Add Profile** again and create a second profile—for example, **Personal** with your personal name and email.
+
+### Step 2: Assign a profile to each repository
+
+1. Choose **Tools → Repository Profiles…**.
+2. For each repository, pick the profile you want under **Assigned Profile**—for example, assign **Work** to `Storefront` and **Personal** to `PhotoLab`.
+3. Click **Save**.
+
+![Repository Profiles window assigning the Work profile to Storefront, DesignSystem, and Sandbox, and the Personal profile to PhotoLab](media/repository-profiles.png)
+
+> **Tip:** You can also switch profiles directly from the top-right selector while a repository tab is open—CommitSource automatically remembers that choice for that project.
+
+### Step 3: Commit with confidence
+
+Whenever you switch between repository tabs and click **Commit**, CommitSource automatically selects the right **Commit Identity** for you.
+
+<table>
+  <tr>
+    <td align="center"><strong>Personal project</strong></td>
+    <td align="center"><strong>Work project</strong></td>
+  </tr>
+  <tr>
+    <td><img src="media/commit-personal-profile.png" alt="Commit Changes dialog automatically using the Personal profile" width="420"></td>
+    <td><img src="media/commit-work-profile.png" alt="Commit Changes dialog automatically using the Work profile" width="420"></td>
+  </tr>
+</table>
+
+> **Good to know:** A Git profile only controls the author name and email saved on **new** commits. It does not rewrite old commits or edit `.git/config`. Signing in to GitHub or another remote host stays handled by Git Credential Manager or SSH.
+
+---
+
+## Draft a commit message with AI (optional)
+
+AI in CommitSource is completely optional—you can always write commit messages yourself. When you want a quick starting draft, you can connect your own API key (**BYOK**) or a local model via **Ollama**.
+
+### Step 1: Add an AI connection
+
+1. Open **Tools → Settings → AI** (or click **Manage AI connections…** inside the **Commit** dialog).
+2. Click **Add connection**.
+3. Give it a friendly name (for example, `Local Assistant` or `OpenAI Key`).
+4. Choose your provider:
+   - **OpenAI**, **Anthropic Claude**, or **Google Gemini** — paste your own developer API key (**BYOK**). Your key is stored securely in **Windows Credential Manager**, never in plain text.
+   - **Ollama (Local AI on your PC)** — runs completely on your computer with no API key needed.
+5. Pick a model, click **Test Connection** to verify it works without sending any code, then click **Save connection**.
+
+![Edit AI Provider dialog configured with local Ollama and the llama3.2 model](media/ai-setup.png)
+
+### Step 2: Review staged changes before anything is sent
+
+1. Stage the files you want to commit.
+2. Click **Commit**.
+3. Under **AI COMMIT ASSISTANT (OPTIONAL)**, pick your saved connection and click **Review staged changes…**.
+4. Read the exact diff shown in the window. CommitSource only includes **staged changes**, skips sensitive files (such as `.env`, `.pem`, `.key`, and SSH keys), and replaces detected secrets with `[REDACTED]`.
+5. When you’re comfortable with what’s shown, click **Confirm Generate**.
+
+![Review Staged Changes Before Sending to AI dialog showing the security check and staged diff preview](media/ai-review-diff.png)
+
+### Step 3: Edit the draft and commit
+
+Once the AI suggests a message, review it, tweak the wording if you like, and click **Commit** to save your snapshot.
+
+![Commit Changes dialog with an AI-drafted summary filled in and ready to edit or commit](media/ai-commit-draft.png)
+
+> **Privacy reminder:** Automated secret detection helps catch common tokens and passwords, but it cannot guarantee every sensitive value is recognized. Always skim the preview before clicking **Confirm Generate**.
+
+---
+
+## Organize projects with tabs and bookmarks
+
+Working across several projects at once is easy with repository tabs and bookmarks.
+
+### Step 1: Open multiple repositories in tabs
+
+Click the **`+`** button in the top tab bar (or choose **File → Open Repository…**) to open another project. Each repository gets its own tab so you can jump between them in one click.
+
+- **Background syncing:** When you **Fetch**, **Pull**, or **Push**, the sync runs in the background for that tab—you can switch to another project and keep working right away.
+- **Automatic restore:** When you close and reopen CommitSource, your open tabs come back in the exact same order.
+- **Focus mode:** Double-click any workspace tab (**Visual Graph**, **Code Changes**, **Stashes**, **Branches**, **Worktrees**, or **Bookmarks**) to hide both side panels and give yourself more room. Double-click it again to bring them back.
+
+### Step 2: Bookmark your favorite repositories
+
+Click the star (**`☆`**) right on any open repository tab to save it as a bookmark. The star turns filled (**`★`**) so you can see it’s saved.
+
+### Step 3: Jump back in from the Bookmarks tab
+
+Open the **Bookmarks** tab to see all your saved and most-used projects in one place:
+
+- **Search** at the top to filter your list quickly.
+- Check whether each project is **Open in Tab** (click **Switch to Tab**) or **Closed** (click **Open Tab**).
+- Browse **Frequently Opened Repositories** to star projects you keep coming back to.
+
+![Bookmarks tab showing Bookmarked Repositories with Open in Tab and Closed status pills and Frequently Opened Repositories](media/bookmarks.png)
+
+---
+
+## Move your setup to another PC (Portable Workspaces)
+
+Got a new laptop or setting up a second Windows PC? You can carry your CommitSource setup over in one file:
+
+1. On your current PC, choose **File → Save Workspace…** (`Ctrl+Shift+S`).
+2. Pick where to save the `.json` file and click **Save Workspace**.
+3. On your new PC, choose **File → Open Workspace…** (`Ctrl+Shift+O`) and select that file.
+
+CommitSource restores your **Git profiles**, **repository-to-profile pairings**, **bookmarks**, **frequently opened repositories**, **theme**, and **non-secret AI connection settings**. Passwords, access tokens, API keys, and local `git.exe` paths are **never** exported—you’ll simply re-enter any API key locally on the new PC.
 
 ## Get help or suggest a feature
 
