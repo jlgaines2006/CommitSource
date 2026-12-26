@@ -4,9 +4,9 @@ CommitSource is a visual Git client for Windows. It helps you see what changed i
 
 ## Get CommitSource
 
-**[Find CommitSource in Microsoft Store](https://apps.microsoft.com/search?query=CommitSource)**
+**[Download CommitSource from Microsoft Store](https://apps.microsoft.com/detail/9NCS2W06XWRT)**
 
-Open Microsoft Store on Windows and search for **CommitSource**. Use Microsoft Store for all downloads and updates. This GitHub page is for support and feedback.
+Open the link above and select **Get** or **Install** to install CommitSource on Windows. Use Microsoft Store for all downloads and updates. This GitHub page is for support and feedback.
 
 ## What you can do
 
